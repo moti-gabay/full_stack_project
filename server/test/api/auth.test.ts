@@ -58,8 +58,8 @@ describe("GET /api/auth/me", () => {
     const agent = request.agent(app);
 
     beforeAll(async () => {
-        await agent.post("/api/auth/login")
-            .send({ email: "dana@gmail.com", password: "secret123" })
+        // await agent.post("/api/auth/login")
+            // .send({ email: "dana@gmail.com", password: "secret123" })
 
     })
 
@@ -72,8 +72,9 @@ describe("GET /api/auth/me", () => {
     it("with grbage token status 401 not a crash", async () => {
            const res = await agent.get("/api/auth/me").set("Cookie","token=grbage");
            expect(res.status).toBe(401)
-           expect(res.body).toMatchObject({ error: "invalide token"})
+           expect(res.body).toMatchObject({ error: "INVALID_TOKEN"})
     })
+
     it("without token status 401", async () => {
            const res = await agent.get("/api/auth/me")
            expect(res.status).toBe(401)

@@ -4,6 +4,7 @@ import { requireAuth } from "../middlewere/requireAuth.ts";
 import { idParams } from "../schema/commn.ts";
 import { currntUser } from "../middlewere/requireAuth.ts";
 import { HttpError } from "../utils/utils.ts";
+import { createTaskSchema } from "../schema/task.ts";
 
 export const taskRouter = Router();
 
@@ -28,18 +29,19 @@ taskRouter.get("/:id", async (req: Request, res: Response) => {
 });
 
 taskRouter.post("/", async (req: Request, res: Response) => {
-    const { title } = req.body;
+    const { title } = createTaskSchema.parse(req.body);
+
     if (!title) {
         return res.send(" title is required")
     }
     if (!req?.user?._id) {
         return res.json({ error: "login befor " })
     }
-    const task = await TaskModel.create({ title, done: false, userId: req?.user._id });
+    const task = await TaskModel.create({ title, done: false, userId: currntUser(req)._id });
     if (!task) {
         return res.json({ "msg": "server error" })
     }
-    return res.json({ "id": task.id })
+    return res.status(201).json(task)
 });
 
 taskRouter.put("/:id", async (req: Request, res: Response) => {

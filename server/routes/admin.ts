@@ -35,7 +35,7 @@ adminRouter.post("/users", async (req: Request, res: Response) => {
 adminRouter.put("/users/:id", async (req: Request, res: Response) => {
     const { id } = req.params;
     const { name, email } = req.body;
-    const user = UserModel.findByIdAndUpdate({ _id: id }, { name, email });
+    const user = await UserModel.findByIdAndUpdate({ _id: id }, { name, email });
     return res.status(200).json({ "msg": "user is updated !", user })
 });
 

@@ -30,7 +30,7 @@ export async function requireAuth(req: Request, res: Response, next: NextFunctio
 
         const code = error.name === "TokenExpiredError" ? "TOKEN_EXPIRED" : "INVALID_TOKEN";
 
-        return res.status(401).json({ error: "invalide or expierd token", code })
+        return res.status(401).json({ error: code })
     }
     const { userId } = paylod;
     let user;
