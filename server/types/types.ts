@@ -14,3 +14,6 @@ export type Task = {
     done: boolean;
     userId: string
 }
+
+
+export type TokenPayload = { userId: string }

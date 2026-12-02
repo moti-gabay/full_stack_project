@@ -4,7 +4,7 @@ import { requireAuth } from "../middlewere/requireAuth.ts";
 import { idParams } from "../schema/commn.ts";
 import { currntUser } from "../middlewere/requireAuth.ts";
 import { HttpError } from "../utils/utils.ts";
-import { createTaskSchema } from "../schema/task.ts";
+import { createTaskSchema, updateTaskSchema } from "../schema/task.ts";
 
 export const taskRouter = Router();
 
@@ -12,7 +12,7 @@ taskRouter.use(requireAuth);
 
 taskRouter.get("/", async (req: Request, res: Response) => {
     try {
-        const tasks = await TaskModel.find({ userId: req.user.id });
+        const tasks = await TaskModel.find({ userId: currntUser(req)._id });
         res.json(tasks);
     } catch (err: any) {
         throw new Error(err)
@@ -21,8 +21,10 @@ taskRouter.get("/", async (req: Request, res: Response) => {
 taskRouter.get("/:id", async (req: Request, res: Response) => {
     const { id } = idParams.parse(req.params);
     try {
-        const tasks = await TaskModel.find({ userId: req.user.id, _id: id });
+
+        const tasks = await TaskModel.find({ userId: currntUser(req)._id, _id: id });
         res.json(tasks);
+
     } catch (err: any) {
         throw new Error(err)
     }
@@ -46,11 +48,11 @@ taskRouter.post("/", async (req: Request, res: Response) => {
 
 taskRouter.put("/:id", async (req: Request, res: Response) => {
     const { id } = idParams.parse(req.params);
-    const { title, done } = req.body;
+    const changes = updateTaskSchema.parse(req.body);
 
     const updateTask = await TaskModel.findOneAndUpdate(
-        { _id: id, userId: currntUser(req) },
-        { title, done },
+        { _id: id, userId: currntUser(req)._id },
+        changes,
         { returnDocument: "after", runValidators: true }
     )
     if (!updateTask) {

@@ -6,12 +6,12 @@ import { config } from "../config.ts";
 const JSON_PATH = "./db/users.json"
 const JWT_SECRET = config.jwt_secret;
 
-export async function signToken(user: User) {
+export async function signToken(userId: string) {
+    let token;
     if (JWT_SECRET) {
-        const token = jwt.sign({ userId: user._id.toString() }, JWT_SECRET, { "expiresIn": "1d" })
-        return token;
+        token = jwt.sign({ userId }, JWT_SECRET, { "expiresIn": "1d" })
     }
-    return -1
+    return "";
 }
 
 export function verifyToken(token: string): any {

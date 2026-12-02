@@ -2,7 +2,7 @@ import { type Request, type Response, type NextFunction, type RequestHandler } f
 import { UserModel } from "../model/user.ts";
 import { COOKIE_NAME } from "../routes/auth.ts"
 import { verifyToken } from "../utils/utils.ts";
-import type { User } from "../types/types.ts";
+import type { TokenPayload, User } from "../types/types.ts";
 import type { Role } from "../schema/user.ts";
 
 function getToken(req: Request) {
@@ -10,7 +10,7 @@ function getToken(req: Request) {
     if (fromCookie) {
         return fromCookie;
     }
-   
+
     const header = req.get('authorzation');
     if (header?.startsWith("Bearer ")) {
         return header.slice(7);
@@ -18,27 +18,24 @@ function getToken(req: Request) {
     return null;
 }
 
-export async function requireAuth(req: Request, res: Response, next: NextFunction) {
+export const requireAuth: RequestHandler = async (req, res, next) => {
     const token = getToken(req);
     if (!token) {
-        return res.status(401).json({ error: "not logged in" })
+        res.status(401).json({ error: "not logged in" });
+        return;
     }
-    let paylod;
+    let payload: TokenPayload;
     try {
-        paylod = verifyToken(token);
+        payload = verifyToken(token);
     } catch (error) {
-
-        const code = error.name === "TokenExpiredError" ? "TOKEN_EXPIRED" : "INVALID_TOKEN";
-
-        return res.status(401).json({ error: code })
+        const code = error instanceof Error && error.name === "TokenExpiredError" ? "TOKEN_EXPIRED" : "INVALID_TOKEN";
+        res.status(401).json({ error: "invalide or expierd token", code });
+        return;
     }
-    const { userId } = paylod;
-    let user;
-    if (userId) {
-        user = await UserModel.findById(userId);
-    }
+    const user = await UserModel.findById(payload.userId);
     if (!user) {
-        return res.status(401).json({ error: "invalide token" })
+        res.status(401).json({ error: "invalide token" });
+        return;
     }
     req.user = user;
     next();

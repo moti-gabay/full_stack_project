@@ -17,12 +17,7 @@ const limiter = {
     limit: 20,
     message: { error: 'Too many requests, please try again later.' }
 }
-const cookieOpts = {
-    httpOnly: true,
-    secure: config.isProd,
-    sameSite: "lax" as const,
-    maxAge: 24 * 60 * 60 * 1000
-}
+const cookieOptions = { httpOnly: true, secure: false, sameSite: "lax" as const, maxAge: 24 * 60 * 60 * 1000 };
 
 
 authRouter.post("/register", async (req: Request, res: Response) => {
@@ -40,9 +35,9 @@ authRouter.post("/login", rateLimit(limiter), async (req: Request, res: Response
     }
 
 
-    const token = await signToken(user as unknown as User);
-
-    res.cookie(COOKIE_NAME, token, cookieOpts)
+    // if (COOKIE_NAME){
+        res.cookie(COOKIE_NAME, signToken(user.id), cookieOptions)
+    // }
 
     return res.json({ "ok": true })
 });
@@ -57,7 +52,7 @@ authRouter.get("/me", requireAuth, async (req: Request, res: Response) => {
 })
 
 authRouter.post("/logout", requireAuth, (req, res) => {
-    res.clearCookie(COOKIE_NAME, { ...cookieOpts, maxAge: undefined });
+    res.clearCookie(COOKIE_NAME, { ...cookieOptions });
     return res.sendStatus(204);
 });
 

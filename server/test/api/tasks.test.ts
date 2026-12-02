@@ -3,7 +3,7 @@ import { expect, it, describe, vi, beforeAll } from "vitest"
 import request from "supertest";
 import { app } from "../../app.ts";
 import { TaskModel } from "../../model/task.ts";
-import { Person, signUp } from "../helpers.ts"
+import { type Person, signUp } from "../helpers.ts"
 import type { Task } from "../../types/types.ts";
 
 let dana: Person;

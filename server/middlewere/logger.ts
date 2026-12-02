@@ -1,8 +1,8 @@
-import type { NextFunction } from "express";
+import type { NextFunction, Request, RequestHandler, Response } from "express";
 
-export function logger(req, res, next: NextFunction) {
+export const logger: RequestHandler = (req: Request, res: Response, next: NextFunction) => {
     const start = performance.now();
-    if(req.body){
+    if (req.body) {
         console.log("with body");
     }
     res.on('finish', () => {
