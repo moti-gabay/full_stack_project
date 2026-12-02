@@ -1,9 +1,9 @@
 import { type Request, type Response, type NextFunction, type RequestHandler } from "express"
 import { UserModel } from "../model/user.ts";
-import { COOKIE_NAME } from "../routes/auth.ts"
 import { verifyToken } from "../utils/utils.ts";
 import type { TokenPayload, User } from "../types/types.ts";
 import type { Role } from "../schema/user.ts";
+import { COOKIE_NAME } from "../config.ts";
 
 function getToken(req: Request) {
     const fromCookie = req.cookies?.[COOKIE_NAME];
@@ -29,7 +29,7 @@ export const requireAuth: RequestHandler = async (req, res, next) => {
         payload = verifyToken(token);
     } catch (error) {
         const code = error instanceof Error && error.name === "TokenExpiredError" ? "TOKEN_EXPIRED" : "INVALID_TOKEN";
-        res.status(401).json({ error: "invalide or expierd token", code });
+        res.status(401).json({ error: code });
         return;
     }
     const user = await UserModel.findById(payload.userId);

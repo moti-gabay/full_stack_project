@@ -6,10 +6,9 @@ import { hash, compare } from "bcrypt"
 import { requireAuth } from "../middlewere/requireAuth.ts";
 import { loginSchema, registerSchema } from "../schema/user.ts";
 import { rateLimit } from "express-rate-limit"
-import { config } from "../config.ts";
+import { config, COOKIE_NAME } from "../config.ts";
 
 export const authRouter = Router();
-export const COOKIE_NAME = 'token'
 
 const limiter = {
     windowMs: 15 * 60 * 1000,
@@ -33,12 +32,7 @@ authRouter.post("/login", rateLimit(limiter), async (req: Request, res: Response
     if (!user || !(await compare(password, user.password!))) {
         return res.status(401).json({ "msg": "invalid credentials" })
     }
-
-
-    // if (COOKIE_NAME){
         res.cookie(COOKIE_NAME, signToken(user.id), cookieOptions)
-    // }
-
     return res.json({ "ok": true })
 });
 

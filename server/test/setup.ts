@@ -8,7 +8,7 @@ process.env.JWT_SECRET_TEST ??= "test-secret123";
 
 
 beforeAll(async () => {
-    let base = process.env.MONGODB_URI_TEST || "mongodb://127.0.0.1:27017";
+    let base = process.env.MONGODB_URI_TEST;
     if (!base) {
         memory = await MongoMemoryServer.create();
         base = memory.getUri();

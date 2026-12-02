@@ -72,7 +72,7 @@ taskRouter.delete("/:id", async (req, res) => {
         return res.status(404).json({ error: "task not found" })
     }
     if (!task.userId.equals(user._id)) {
-        return res.json({ error: "not your task" })
+        return res.status(404).json({ error: "not your task" })
     }
     const deletedTasks = await TaskModel.findByIdAndDelete({ _id: id })
     return res.status(200).json({ "msg": "task deleted !", deletedTasks });

@@ -5,3 +5,4 @@ export const config = {
     mongo_uri:process.env.MONGODB_URI,
     isProd:process.env.IS_PROD
 }
+export const COOKIE_NAME = 'token'
