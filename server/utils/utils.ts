@@ -11,10 +11,7 @@ export function signToken(userId: string) {
 }
 
 export function verifyToken(token: string): any {
-    if (JWT_SECRET) {
-        return jwt.verify(token, JWT_SECRET)
-    }
-    return -1
+    return jwt.verify(token, JWT_SECRET)
 }
 
 // export async function readJson() {

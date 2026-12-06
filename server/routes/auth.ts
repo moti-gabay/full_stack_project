@@ -12,7 +12,6 @@ export const authRouter = Router();
 
 const limiter = {
     windowMs: 15 * 60 * 1000,
-    max: 5,
     limit: 20,
     message: { error: 'Too many requests, please try again later.' }
 }
@@ -30,17 +29,13 @@ authRouter.post("/login", rateLimit(limiter), async (req: Request, res: Response
     const { email, password } = loginSchema.parse(req.body);
     const user = await UserModel.findOne({ email }).select("+password");
     if (!user || !(await compare(password, user.password!))) {
-        return res.status(401).json({ "msg": "invalid credentials" })
+        return res.status(401).json({ error: "invalid credentials" })
     }
         res.cookie(COOKIE_NAME, signToken(user.id), cookieOptions)
     return res.json({ "ok": true })
 });
 
 authRouter.get("/me", requireAuth, async (req: Request, res: Response) => {
-    const token = req.cookies.token;
-    if (!token) {
-        return res.sendStatus(401)
-    }
     const { _id, name, email, role } = req.user!
     return res.status(200).json({ user: { id: _id.toString(), name, email, role } });
 })

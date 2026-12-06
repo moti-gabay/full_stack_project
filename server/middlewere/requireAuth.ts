@@ -11,7 +11,7 @@ function getToken(req: Request) {
         return fromCookie;
     }
 
-    const header = req.get('authorzation');
+    const header = req.get('authorization');
     if (header?.startsWith("Bearer ")) {
         return header.slice(7);
     }

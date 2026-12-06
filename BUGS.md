@@ -1,6 +1,32 @@
 # Bugs found — auth flow (UI + server)
 
-Status as of 2026-11-07. ✅ = fixed, ⚠️ = open.
+## Round 2 — 2026-12-06 (login 404 `POST //api/auth/login`)
+
+✅ = fixed, ⚠️ = open. All fixed. Verified: `server` tsc clean + 22/22 vitest pass, `UI` tsc clean.
+
+| # | Status | File | Bug | Fix |
+|---|---|---|---|---|
+| R1 | ✅ | `UI/.env` + `UI/next.config.ts` | `API_URL` ended in `/`, and the rewrite builds `${API_URL}/api/:path*`, so Express got `//api/auth/login`. It doesn't match `/api/auth` → `notFound` 404. | Strip trailing slashes in config: `.replace(/\/+$/, "")`. Restart `next dev`: rewrites are read only at startup. |
+| R2 | ✅ (by you) | `UI/lib/api.ts` | `` fetch(`api${path}`) `` had no leading `/`, so it resolved relative to the current page (`/tasks/1` → `/tasks/api/...`). | `` `/api${path}` `` |
+| R3 | ✅ | `UI/lib/server-api.ts` | `` `${API_URL}/api/${path}` `` with `path = "/auth/me"` → `/api//auth/me`. Same 404, so `getCurrnetUser()` always failed and the Header never showed the user. | `` `${API_URL}/api${path}` `` + same trailing-slash strip. |
+| R4 | ✅ | `UI/lib/server-api.ts` | `requireUser()` didn't `await getCurrnetUser()`, so `user` was a Promise (always truthy) and the redirect never fired. | `await getCurrnetUser()` |
+| R5 | ✅ | `server/routes/auth.ts` | Login 401 sent `{ msg }`, but the UI's `errorText()` reads `error`, so the user saw `"Request faild"` instead of "invalid credentials". | `{ error: "invalid credentials" }` |
+| R6 | ✅ | `server/middlewere/errorHadler.ts` | `EvalError.name === "CastError"` checked a global class name, never the error. A bad ObjectId (e.g. `DELETE /api/tasks/abc`) → 500. | `err.name === "CastError"` |
+| R7 | ✅ | `server/middlewere/errorHadler.ts` | `"entity.pase.failed"` typo, so malformed JSON bodies → 500 instead of 400. | `"entity.parse.failed"` |
+| R8 | ✅ | `server/middlewere/requireAuth.ts` | `req.get('authorzation')` typo, so `Authorization: Bearer` never worked. | `'authorization'` |
+| R9 | ✅ | `server/routes/auth.ts` | `/me` rechecked `req.cookies.token` after `requireAuth`, so it rejected Bearer-token users that `requireAuth` had already accepted. | Removed the redundant check. |
+| R10 | ✅ | `server/routes/auth.ts` | Rate limiter had both `max: 5` and `limit: 20`: conflicting, and `max` is deprecated. | Kept `limit: 20`. |
+| R11 | ✅ | `server/utils/utils.ts` | `verifyToken` returned `-1` when there was no secret. `-1` then passes as a payload and `payload.userId` is `undefined`. Dead branch anyway, since `config.jwt_secret` always has a fallback. | Always `jwt.verify`. |
+| R12 | ✅ | `UI/lib/auth.ts` | `login()` typed `{ user: User }`, but the server returns `{ ok: true }`. `registerReq()` typed `{ user }`, but the server returns `{ id, email }`. | Types match the real responses. |
+| R13 | ✅ | `server/config.ts` | `JWT_SECRET` fell back to `"secrt"`: if the env var was missing in prod, anyone could forge tokens. | Throw at startup when `JWT_SECRET` is missing. `npm start` doesn't load `.env`, so set it in the shell or on Render. |
+| R14 | ✅ | `server/routes/task.ts` | `GET /:id` used `find`, so it returned an array, and `[]` instead of 404. `DELETE /:id` skipped `idParams`, then did `findById` + ownership check + `findByIdAndDelete` (3 steps, racy). `POST /` had dead branches after zod that returned 200 on "errors". `try { } catch { throw new Error(err) }` replaced the original error, so the zod/Cast handlers in `errorHandler` never saw it. | `GET /:id` → `findOne` + `HttpError(404)`. `DELETE` → `idParams.parse` + atomic `findOneAndDelete({ _id, userId })` → 404. Dead code and try/catch removed (Express 5 forwards async errors). |
+| R15 | ✅ | `server/middlewere/errorHadler.ts` | Duplicate key (11000) returned 400 `"Alredy exists"`. | `409 "Already exists"`. No test depended on 400. |
+
+---
+
+## Round 1
+
+Status as of 2026-11-07. ✅ = fixed, ⚠️ = open. Several ⚠️ items below were fixed since (zod validation, `/me`, `loadEnvFile`, `next/navigation`).
 
 ## Server (`server/`)
 

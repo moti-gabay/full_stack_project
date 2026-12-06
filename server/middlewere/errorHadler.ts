@@ -21,14 +21,14 @@ export const errorHandler: ErrorRequestHandler = (err, req, res, next) => {
         return res.status(400).json({ error: err.message })
     }
 
-    if (EvalError.name === "CastError") {
+    if (err.name === "CastError") {
         return res.status(400).json({ error: "invalid id" })
     }
 
     if (err.code === 11000) {
-        return res.status(400).json({ error: "Alredy exists" })
+        return res.status(409).json({ error: "Already exists" })
     }
-    if (err.type === "entity.pase.failed") {
+    if (err.type === "entity.parse.failed") {
         return res.status(400).json({ error: "invalid JSON" })
     }
 
