@@ -4,7 +4,7 @@ import { requireAuth } from "../middlewere/requireAuth.ts";
 import { idParams } from "../schema/commn.ts";
 import { currntUser } from "../middlewere/requireAuth.ts";
 import { HttpError } from "../utils/utils.ts";
-import { createTaskSchema, updateTaskSchema } from "../schema/task.ts";
+import { createTaskSchema, listQuirySchema, updateTaskSchema } from "../schema/task.ts";
 import { DEFAULT_LIMIT, MAX_LIMIT, readSearch, toPositiveInt, escapeRegex } from "../utils/page.ts";
 
 export const taskRouter = Router();
@@ -13,7 +13,7 @@ taskRouter.use(requireAuth);
 
 taskRouter.get("/", async (req: Request, res: Response) => {
     const limit = Math.min(toPositiveInt(req.query.limit, DEFAULT_LIMIT), MAX_LIMIT);
-    const done = listQuirySchema.parse(req.query.done);
+    const { done } = listQuirySchema.parse({done:req.query.done});
     const page = toPositiveInt(req.query.page, 1);
     const q = readSearch(req.query.q);
     const filter = {

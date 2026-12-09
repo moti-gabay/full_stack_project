@@ -22,7 +22,7 @@ export const errorHandler: ErrorRequestHandler = (err, req, res, next) => {
     }
 
     if (err.name === "CastError") {
-        return res.status(400).json({ error: "invalid id" })
+        return res.status(400).json({ error: `invalid ${err.path}` })
     }
 
     if (err.code === 11000) {
