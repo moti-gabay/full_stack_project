@@ -10,7 +10,8 @@
     "test:coverage": "vitest run --coverage",
     "dev": "node --watch --env-file-if-exists=.env server.ts",
     "start": "node server.ts",
-    "typecheck": "tsc"
+    "typecheck": "tsc",
+    "seed:big": "node --env-file-if-exists=.env scripts/seed-big.ts"
   },
   "keywords": [],
   "author": "",

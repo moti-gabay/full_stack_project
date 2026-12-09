@@ -1,0 +1,627 @@
+{
+  "_readme": "Load with: npm run seed:big (deletes all users and tasks in the LOCAL database). Every user's password is 12345678. owner is a user's email; the script turns it into userId.",
+  "users": [
+    {
+      "name": "Admin",
+      "email": "admin@example.com",
+      "role": "admin"
+    },
+    {
+      "name": "Dana",
+      "email": "dana@example.com",
+      "role": "user"
+    },
+    {
+      "name": "Bob",
+      "email": "bob@example.com",
+      "role": "user"
+    },
+    {
+      "name": "Carol",
+      "email": "carol@example.com",
+      "role": "user"
+    }
+  ],
+  "tasks": [
+    {
+      "title": "Write tests for the tasks API",
+      "owner": "dana@example.com",
+      "done": true,
+      "createdAt": "2026-10-01T15:19:00.000Z"
+    },
+    {
+      "title": "Take out the recycling",
+      "owner": "dana@example.com",
+      "done": true,
+      "createdAt": "2026-10-02T02:00:00.000Z"
+    },
+    {
+      "title": "Write the weekly report (2)",
+      "owner": "dana@example.com",
+      "done": true,
+      "createdAt": "2026-10-02T19:36:00.000Z"
+    },
+    {
+      "title": "Meeting with the design team",
+      "owner": "dana@example.com",
+      "done": false,
+      "createdAt": "2026-10-03T16:34:00.000Z"
+    },
+    {
+      "title": "Send the invitations",
+      "owner": "carol@example.com",
+      "done": false,
+      "createdAt": "2026-10-04T02:11:00.000Z"
+    },
+    {
+      "title": "Reply to the client email",
+      "owner": "bob@example.com",
+      "done": false,
+      "createdAt": "2026-10-04T20:00:00.000Z"
+    },
+    {
+      "title": "Email the landlord",
+      "owner": "carol@example.com",
+      "done": true,
+      "createdAt": "2026-10-05T17:39:00.000Z"
+    },
+    {
+      "title": "Reply to the client email",
+      "owner": "dana@example.com",
+      "done": false,
+      "createdAt": "2026-10-06T08:48:00.000Z"
+    },
+    {
+      "title": "Buy milk (2)",
+      "owner": "dana@example.com",
+      "done": true,
+      "createdAt": "2026-10-06T16:37:00.000Z"
+    },
+    {
+      "title": "להתקשר לאמא",
+      "owner": "dana@example.com",
+      "done": true,
+      "createdAt": "2026-10-07T15:51:00.000Z"
+    },
+    {
+      "title": "Gym: upper body",
+      "owner": "bob@example.com",
+      "done": false,
+      "createdAt": "2026-10-08T04:37:00.000Z"
+    },
+    {
+      "title": "Call mom (2)",
+      "owner": "dana@example.com",
+      "done": false,
+      "createdAt": "2026-10-08T17:34:00.000Z"
+    },
+    {
+      "title": "Prepare the demo for the client",
+      "owner": "bob@example.com",
+      "done": false,
+      "createdAt": "2026-10-09T08:54:00.000Z"
+    },
+    {
+      "title": "Book a session with the trainer (2)",
+      "owner": "bob@example.com",
+      "done": false,
+      "createdAt": "2026-10-10T08:13:00.000Z"
+    },
+    {
+      "title": "Read a book",
+      "owner": "dana@example.com",
+      "done": false,
+      "createdAt": "2026-10-11T01:01:00.000Z"
+    },
+    {
+      "title": "Deploy to Render",
+      "owner": "bob@example.com",
+      "done": false,
+      "createdAt": "2026-10-11T10:55:00.000Z"
+    },
+    {
+      "title": "Read a book",
+      "owner": "carol@example.com",
+      "done": false,
+      "createdAt": "2026-10-12T05:57:00.000Z"
+    },
+    {
+      "title": "Gym: legs day (2)",
+      "owner": "bob@example.com",
+      "done": false,
+      "createdAt": "2026-10-12T23:01:00.000Z"
+    },
+    {
+      "title": "Review the Zod docs",
+      "owner": "dana@example.com",
+      "done": false,
+      "createdAt": "2026-10-13T15:49:00.000Z"
+    },
+    {
+      "title": "Update the README",
+      "owner": "dana@example.com",
+      "done": true,
+      "createdAt": "2026-10-14T00:35:00.000Z"
+    },
+    {
+      "title": "Buy the rings",
+      "owner": "carol@example.com",
+      "done": false,
+      "createdAt": "2026-10-14T19:45:00.000Z"
+    },
+    {
+      "title": "Water the plants",
+      "owner": "dana@example.com",
+      "done": false,
+      "createdAt": "2026-10-15T08:23:00.000Z"
+    },
+    {
+      "title": "Meeting with the design team",
+      "owner": "bob@example.com",
+      "done": false,
+      "createdAt": "2026-10-16T07:20:00.000Z"
+    },
+    {
+      "title": "Write the weekly report",
+      "owner": "dana@example.com",
+      "done": true,
+      "createdAt": "2026-10-17T01:11:00.000Z"
+    },
+    {
+      "title": "Gym: upper body (2)",
+      "owner": "bob@example.com",
+      "done": false,
+      "createdAt": "2026-10-17T14:28:00.000Z"
+    },
+    {
+      "title": "Write the weekly report",
+      "owner": "bob@example.com",
+      "done": false,
+      "createdAt": "2026-10-18T03:00:00.000Z"
+    },
+    {
+      "title": "Practice TypeScript generics (2)",
+      "owner": "dana@example.com",
+      "done": false,
+      "createdAt": "2026-10-18T19:33:00.000Z"
+    },
+    {
+      "title": "Buy bread and milk (2)",
+      "owner": "dana@example.com",
+      "done": true,
+      "createdAt": "2026-10-19T13:58:00.000Z"
+    },
+    {
+      "title": "Read chapter 7 of the Next.js docs",
+      "owner": "dana@example.com",
+      "done": true,
+      "createdAt": "2026-10-20T04:20:00.000Z"
+    },
+    {
+      "title": "Update the README",
+      "owner": "bob@example.com",
+      "done": false,
+      "createdAt": "2026-10-20T22:38:00.000Z"
+    },
+    {
+      "title": "Fix login bug (2)",
+      "owner": "dana@example.com",
+      "done": false,
+      "createdAt": "2026-10-21T10:16:00.000Z"
+    },
+    {
+      "title": "Buy milk",
+      "owner": "dana@example.com",
+      "done": false,
+      "createdAt": "2026-10-22T08:58:00.000Z"
+    },
+    {
+      "title": "Call mom",
+      "owner": "dana@example.com",
+      "done": false,
+      "createdAt": "2026-10-22T23:03:00.000Z"
+    },
+    {
+      "title": "Pay the water bill",
+      "owner": "dana@example.com",
+      "done": false,
+      "createdAt": "2026-10-23T17:01:00.000Z"
+    },
+    {
+      "title": "Fix login bug",
+      "owner": "dana@example.com",
+      "done": false,
+      "createdAt": "2026-11-15T10:00:00.000Z"
+    },
+    {
+      "title": "Book the hall",
+      "owner": "carol@example.com",
+      "done": false,
+      "createdAt": "2026-10-24T16:07:00.000Z"
+    },
+    {
+      "title": "Buy protein",
+      "owner": "bob@example.com",
+      "done": true,
+      "createdAt": "2026-10-25T12:02:00.000Z"
+    },
+    {
+      "title": "Plan the next sprint",
+      "owner": "dana@example.com",
+      "done": true,
+      "createdAt": "2026-11-15T10:00:00.000Z"
+    },
+    {
+      "title": "Call the photographer (2)",
+      "owner": "carol@example.com",
+      "done": false,
+      "createdAt": "2026-10-26T16:30:00.000Z"
+    },
+    {
+      "title": "לסיים את הדוח השבועי",
+      "owner": "dana@example.com",
+      "done": false,
+      "createdAt": "2026-11-15T10:00:00.000Z"
+    },
+    {
+      "title": "Read a book",
+      "owner": "bob@example.com",
+      "done": true,
+      "createdAt": "2026-10-28T08:45:00.000Z"
+    },
+    {
+      "title": "Book flights",
+      "owner": "dana@example.com",
+      "done": true,
+      "createdAt": "2026-11-15T10:00:00.000Z"
+    },
+    {
+      "title": "Pay the water bill (2)",
+      "owner": "dana@example.com",
+      "done": false,
+      "createdAt": "2026-11-15T10:00:00.000Z"
+    },
+    {
+      "title": "Email the landlord",
+      "owner": "dana@example.com",
+      "done": true,
+      "createdAt": "2026-11-15T10:00:00.000Z"
+    },
+    {
+      "title": "Prepare the demo for the client",
+      "owner": "dana@example.com",
+      "done": false,
+      "createdAt": "2026-10-30T22:20:00.000Z"
+    },
+    {
+      "title": "Read about cursor pagination",
+      "owner": "dana@example.com",
+      "done": false,
+      "createdAt": "2026-10-31T14:12:00.000Z"
+    },
+    {
+      "title": "Renew the passport",
+      "owner": "dana@example.com",
+      "done": false,
+      "createdAt": "2026-11-01T04:26:00.000Z"
+    },
+    {
+      "title": "Deploy to Render",
+      "owner": "dana@example.com",
+      "done": true,
+      "createdAt": "2026-11-01T17:15:00.000Z"
+    },
+    {
+      "title": "Review pull request #3",
+      "owner": "dana@example.com",
+      "done": false,
+      "createdAt": "2026-11-02T12:50:00.000Z"
+    },
+    {
+      "title": "לתקן באג בדף ההתחברות",
+      "owner": "dana@example.com",
+      "done": false,
+      "createdAt": "2026-11-03T01:32:00.000Z"
+    },
+    {
+      "title": "Meeting with the accountant",
+      "owner": "dana@example.com",
+      "done": true,
+      "createdAt": "2026-11-04T01:44:00.000Z"
+    },
+    {
+      "title": "Meeting about the budget",
+      "owner": "dana@example.com",
+      "done": true,
+      "createdAt": "2026-11-04T11:08:00.000Z"
+    },
+    {
+      "title": "Watch the lecture on MongoDB indexes",
+      "owner": "dana@example.com",
+      "done": true,
+      "createdAt": "2026-11-05T09:24:00.000Z"
+    },
+    {
+      "title": "פגישה עם המנחה",
+      "owner": "dana@example.com",
+      "done": false,
+      "createdAt": "2026-11-05T21:51:00.000Z"
+    },
+    {
+      "title": "50% off? check the price",
+      "owner": "dana@example.com",
+      "done": true,
+      "createdAt": "2026-11-06T13:38:00.000Z"
+    },
+    {
+      "title": "Watch the lecture on MongoDB indexes (2)",
+      "owner": "dana@example.com",
+      "done": false,
+      "createdAt": "2026-11-07T07:57:00.000Z"
+    },
+    {
+      "title": "Meeting with the caterer",
+      "owner": "carol@example.com",
+      "done": false,
+      "createdAt": "2026-11-07T18:33:00.000Z"
+    },
+    {
+      "title": "Run 5 km (2)",
+      "owner": "bob@example.com",
+      "done": true,
+      "createdAt": "2026-11-08T14:01:00.000Z"
+    },
+    {
+      "title": "Buy a birthday gift",
+      "owner": "dana@example.com",
+      "done": true,
+      "createdAt": "2026-11-09T06:08:00.000Z"
+    },
+    {
+      "title": "Meeting with the design team (2)",
+      "owner": "dana@example.com",
+      "done": false,
+      "createdAt": "2026-11-09T18:08:00.000Z"
+    },
+    {
+      "title": "(draft) plan",
+      "owner": "dana@example.com",
+      "done": false,
+      "createdAt": "2026-11-10T11:34:00.000Z"
+    },
+    {
+      "title": "Fix pagination bug",
+      "owner": "dana@example.com",
+      "done": false,
+      "createdAt": "2026-11-11T06:25:00.000Z"
+    },
+    {
+      "title": "Email the landlord",
+      "owner": "bob@example.com",
+      "done": false,
+      "createdAt": "2026-11-12T01:28:00.000Z"
+    },
+    {
+      "title": "Book a dentist appointment",
+      "owner": "dana@example.com",
+      "done": false,
+      "createdAt": "2026-11-12T12:46:00.000Z"
+    },
+    {
+      "title": "Plan the next sprint",
+      "owner": "bob@example.com",
+      "done": false,
+      "createdAt": "2026-11-13T05:29:00.000Z"
+    },
+    {
+      "title": "Review pull request #15",
+      "owner": "dana@example.com",
+      "done": false,
+      "createdAt": "2026-11-13T23:49:00.000Z"
+    },
+    {
+      "title": "Send the invitations (2)",
+      "owner": "carol@example.com",
+      "done": false,
+      "createdAt": "2026-11-14T09:01:00.000Z"
+    },
+    {
+      "title": "Read chapter 1 of the Next.js docs",
+      "owner": "dana@example.com",
+      "done": false,
+      "createdAt": "2026-11-15T09:23:00.000Z"
+    },
+    {
+      "title": "Pay the electricity bill (2)",
+      "owner": "dana@example.com",
+      "done": true,
+      "createdAt": "2026-11-15T19:58:00.000Z"
+    },
+    {
+      "title": "Gym: legs day",
+      "owner": "bob@example.com",
+      "done": true,
+      "createdAt": "2026-11-16T09:22:00.000Z"
+    },
+    {
+      "title": "Buy bread and milk",
+      "owner": "dana@example.com",
+      "done": false,
+      "createdAt": "2026-11-17T06:30:00.000Z"
+    },
+    {
+      "title": "Solve exercise PG.5",
+      "owner": "dana@example.com",
+      "done": false,
+      "createdAt": "2026-11-18T00:42:00.000Z"
+    },
+    {
+      "title": "Renew the passport",
+      "owner": "carol@example.com",
+      "done": true,
+      "createdAt": "2026-11-18T16:14:00.000Z"
+    },
+    {
+      "title": "Review the Zod docs (2)",
+      "owner": "dana@example.com",
+      "done": false,
+      "createdAt": "2026-11-19T05:23:00.000Z"
+    },
+    {
+      "title": "לקנות חלב",
+      "owner": "dana@example.com",
+      "done": true,
+      "createdAt": "2026-11-19T22:56:00.000Z"
+    },
+    {
+      "title": "Practice TypeScript generics",
+      "owner": "dana@example.com",
+      "done": false,
+      "createdAt": "2026-11-20T16:03:00.000Z"
+    },
+    {
+      "title": "Call mom",
+      "owner": "carol@example.com",
+      "done": true,
+      "createdAt": "2026-11-21T00:52:00.000Z"
+    },
+    {
+      "title": "Fix pagination bug",
+      "owner": "bob@example.com",
+      "done": true,
+      "createdAt": "2026-11-21T16:14:00.000Z"
+    },
+    {
+      "title": "Call the plumber",
+      "owner": "dana@example.com",
+      "done": false,
+      "createdAt": "2026-11-22T10:19:00.000Z"
+    },
+    {
+      "title": "Call mom",
+      "owner": "bob@example.com",
+      "done": true,
+      "createdAt": "2026-11-23T07:37:00.000Z"
+    },
+    {
+      "title": "a.b test",
+      "owner": "dana@example.com",
+      "done": false,
+      "createdAt": "2026-11-23T19:36:00.000Z"
+    },
+    {
+      "title": "Buy protein (2)",
+      "owner": "bob@example.com",
+      "done": false,
+      "createdAt": "2026-11-24T17:21:00.000Z"
+    },
+    {
+      "title": "לשלם חשבון חשמל",
+      "owner": "dana@example.com",
+      "done": true,
+      "createdAt": "2026-11-25T08:17:00.000Z"
+    },
+    {
+      "title": "Pay the electricity bill",
+      "owner": "dana@example.com",
+      "done": false,
+      "createdAt": "2026-11-25T23:44:00.000Z"
+    },
+    {
+      "title": "Fix the sink",
+      "owner": "dana@example.com",
+      "done": false,
+      "createdAt": "2026-11-26T11:27:00.000Z"
+    },
+    {
+      "title": "Fix login bug",
+      "owner": "bob@example.com",
+      "done": false,
+      "createdAt": "2026-11-27T09:27:00.000Z"
+    },
+    {
+      "title": "Pay the DJ deposit",
+      "owner": "carol@example.com",
+      "done": false,
+      "createdAt": "2026-11-27T19:35:00.000Z"
+    },
+    {
+      "title": "Book a session with the trainer",
+      "owner": "bob@example.com",
+      "done": false,
+      "createdAt": "2026-11-28T12:32:00.000Z"
+    },
+    {
+      "title": "Renew the passport",
+      "owner": "bob@example.com",
+      "done": true,
+      "createdAt": "2026-11-29T10:00:00.000Z"
+    },
+    {
+      "title": "Buy a birthday gift",
+      "owner": "bob@example.com",
+      "done": true,
+      "createdAt": "2026-11-29T19:43:00.000Z"
+    },
+    {
+      "title": "Run 5 km",
+      "owner": "bob@example.com",
+      "done": false,
+      "createdAt": "2026-11-30T12:57:00.000Z"
+    },
+    {
+      "title": "Fix pagination bug (2)",
+      "owner": "dana@example.com",
+      "done": false,
+      "createdAt": "2026-12-01T07:41:00.000Z"
+    },
+    {
+      "title": "Clean the kitchen",
+      "owner": "dana@example.com",
+      "done": false,
+      "createdAt": "2026-12-01T16:43:00.000Z"
+    },
+    {
+      "title": "axb test",
+      "owner": "dana@example.com",
+      "done": true,
+      "createdAt": "2026-12-02T15:50:00.000Z"
+    },
+    {
+      "title": "Book the hall (2)",
+      "owner": "carol@example.com",
+      "done": true,
+      "createdAt": "2026-12-03T07:05:00.000Z"
+    },
+    {
+      "title": "Prepare the demo for the client (2)",
+      "owner": "dana@example.com",
+      "done": true,
+      "createdAt": "2026-12-03T23:28:00.000Z"
+    },
+    {
+      "title": "Call the photographer",
+      "owner": "carol@example.com",
+      "done": false,
+      "createdAt": "2026-12-04T11:44:00.000Z"
+    },
+    {
+      "title": "Meeting with the caterer (2)",
+      "owner": "carol@example.com",
+      "done": false,
+      "createdAt": "2026-12-05T02:08:00.000Z"
+    },
+    {
+      "title": "Buy a birthday gift",
+      "owner": "carol@example.com",
+      "done": false,
+      "createdAt": "2026-12-06T00:48:00.000Z"
+    },
+    {
+      "title": "Review pull request #3",
+      "owner": "bob@example.com",
+      "done": false,
+      "createdAt": "2026-12-06T17:25:00.000Z"
+    }
+  ]
+}
